@@ -36,3 +36,40 @@
 * `function increment(input){`
     `return {count: input.count + 1};`
 `}`
+* Benefits
+* * Easy to test 
+* * Easy Undo / Redo 
+* * Time travel debugging 
+* Reducer
+* * `function reducer(state, action){`
+      `switch(action.type){`
+          `case('INCREMENT'): return {count: input.count + 1}; `
+      `}`
+   `}`
+
+# Install Redux
+* ngrx/store: github.com/ngrx/store
+* ng2-redux: github.com/angular-redex/ng2-redux
+## Steps
+* ng --version (make sure latest version 1.0.0-beta)
+* if cli older version (npm install angular-cli -g)
+* **npm install redux ng2-redux --save**
+* npm install 
+* ng serve
+## Implementation
+* under app folder create file named 'store.ts'
+`export interface IAppState{
+
+}
+
+export function rootReducer(state,action){
+    return state;
+}
+`
+* app.module 
+* *  `import { NgRedux, NgReduxModule } from 'ng2-redux'`
+* * `import { IAppState, rootReducer } from './store'`
+* * `imports:[ngReduxModule]`
+* * `constructor(ngRedux: NgRedux<IAppState>){`
+       `ngRedux.configureStore(rootReducer, {})`
+    `}`
