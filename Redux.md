@@ -65,17 +65,17 @@ Action -> Store (update state internally) -> Reducer (return new state)
     counter: number;
     messagging?: {newMessages:number}
 `}`
-export const INITIAL_STATE : IAppState = {counter: 0, messaging{newMessages: 5}}
+`export const INITIAL_STATE : IAppState = {counter: 0, messaging{newMessages: 5}}`
 
-export function rootReducer(state:IAppState,action): IAppState{
-   switch(action.type){
-      case INCREMENT :
-         return {counter: state.counter + 1};
+`export function rootReducer(state:IAppState,action): IAppState{`
+   `switch(action.type){`
+      `case INCREMENT :`
+         `return {counter: state.counter + 1};`
       
-   }
-    return state;
-}
-`
+   `}`
+    `return state;`
+`}`
+```
 * under app folder create file named 'actions.ts'
 `export const INCREMENT = 'INCREMENT';`
 * app.module 
@@ -86,16 +86,16 @@ export function rootReducer(state:IAppState,action): IAppState{
    `ngRedux.configureStore(rootReducer, INITIAL_STATE)`
 `}`
 * app.component.html
-<p> Counter: {{count | async }} </p>
-<button (click)="increment()">increment</button>
+`<p> Counter: {{count | async }} </p>`
+`<button (click)="increment()">increment</button>`
 
 * app.component.ts
 `import { NgRedux, select } from 'ng2-redux';`
 `import { IAppState} from './store';`
 
- @select('counter') count;
- @select(['messaging', 'newMessages'] ) newMessages;
- @select((s: IAppState) => s.messaging.newMessages ) newMessagesCount;
+` @select('counter') count;`
+ `@select(['messaging', 'newMessages'] ) newMessages;`
+ `@select((s: IAppState) => s.messaging.newMessages ) newMessagesCount;`
 
 `constructor(private ngRedux: NgRedux<IAppState>){
 }`
