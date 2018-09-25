@@ -46,6 +46,8 @@
           `case('INCREMENT'): return {count: input.count + 1}; `
       `}`
    `}`
+### Immutable Object
+* npm install immutable --save
 
 ### Data Flow
 Action -> Store (update state internally) -> Reducer (return new state)
@@ -61,6 +63,7 @@ Action -> Store (update state internally) -> Reducer (return new state)
 * ng serve
 ## Implementation
 * under app folder create file named 'store.ts'
+`import { Map  } from 'immutable';`
 ``export interface IAppState{``
     `counter: number;`
     `messagging?: {newMessages:number}`
@@ -70,20 +73,21 @@ Action -> Store (update state internally) -> Reducer (return new state)
 ``export function rootReducer(state:IAppState,action): IAppState{``
    ``switch(action.type){``
       ``case INCREMENT :``
-         ``return {counter: state.counter + 1};``
-      
+         //return {counter: state.counter + 1};
+           return tassign(state, {counter: state.counter + 1});      
    ``}``
     ``return state;``
 ``}``
 
 * under app folder create file named 'actions.ts'
 `export const INCREMENT = 'INCREMENT';`
-* app.module 
+* app.module.ts
 `import { NgRedux, NgReduxModule } from 'ng2-redux'`
 `import { IAppState, rootReducer } from './store'`
 `imports:[ngReduxModule]`
+import: { fromJs, Map } from 'immutable';
 `constructor(ngRedux: NgRedux<IAppState>){`
-   `ngRedux.configureStore(rootReducer, INITIAL_STATE)`
+   `ngRedux.configureStore(rootReducer, fromJs(INITIAL_STATE))`
 `}`
 * app.component.html
 `<p> Counter: {{count | async }} </p>`
