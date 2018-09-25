@@ -29,3 +29,10 @@
 ## Reducer
 * A function that specifies how the state changes in response to the action.
 * reducer does not modify the **state**, it returns the **new state**
+
+### Pure Function
+* Same Input / Same Output
+* No Side effects 
+* `function increment(input){`
+    `return {count: input.count + 1};`
+`}`
