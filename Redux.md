@@ -61,21 +61,21 @@ Action -> Store (update state internally) -> Reducer (return new state)
 * ng serve
 ## Implementation
 * under app folder create file named 'store.ts'
-`export interface IAppState{`
-    counter: number;
-    messagging?: {newMessages:number}
-`}`
-`export const INITIAL_STATE : IAppState = {counter: 0, messaging{newMessages: 5}}`
+``export interface IAppState{``
+    `counter: number;`
+    `messagging?: {newMessages:number}`
+``}``
+``export const INITIAL_STATE : IAppState = {counter: 0, messaging{newMessages: 5}}``
 
-`export function rootReducer(state:IAppState,action): IAppState{`
-   `switch(action.type){`
-      `case INCREMENT :`
-         `return {counter: state.counter + 1};`
+``export function rootReducer(state:IAppState,action): IAppState{``
+   ``switch(action.type){``
+      ``case INCREMENT :``
+         ``return {counter: state.counter + 1};``
       
-   `}`
-    `return state;`
-`}`
-```
+   ``}``
+    ``return state;``
+``}``
+
 * under app folder create file named 'actions.ts'
 `export const INCREMENT = 'INCREMENT';`
 * app.module 
