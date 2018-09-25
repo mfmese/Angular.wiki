@@ -16,3 +16,16 @@
 * multiple views that need to work with the same data and be in sync.
 * Data can be updated by multiple users
 * Data can be updated by multiple actors. For example, data can be changed by user actions or server.
+
+# Building Blocks
+## Store
+* It is a single JS object that contains the state of application
+* Many components can use one store, if one component modify the slice, the changes immediately visible to other components. 
+* It does not consume too much memory unless you are storing 10000 or more objects in store
+## Actions
+* Plain JS objects that represents something has happened 
+* It is more like events 
+* Use a type property to specify the type of each action. Action can have additional properties related to the event that just happened.
+## Reducer
+* A function that specifies how the state changes in response to the action.
+* reducer does not modify the **state**, it returns the **new state**
